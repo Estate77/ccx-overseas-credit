@@ -4,10 +4,46 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>智象·海外云 — 中诚信征信 · 海外征信数据服务平台</title>
-  <script type="module" crossorigin src="/ccx-overseas-credit/assets/index-B9qTVAds.js"></script>
+  <style>
+    #boot-loading {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px;
+      background: #0b1220; color: #93a4c3;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    #boot-loading .ring {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 3px solid rgba(147, 164, 195, .25);
+      border-top-color: #4f8ef7;
+      animation: boot-spin .9s linear infinite;
+    }
+    #boot-loading .tip { font-size: 14px; letter-spacing: 2px; }
+    #boot-loading .sub { font-size: 12px; opacity: .65; }
+    @keyframes boot-spin { to { transform: rotate(360deg); } }
+  </style>
+  <script>
+    // 静态资源预加载失败时自动重载一次（避免网络抖动导致的永久空白页）
+    window.addEventListener('vite:preloadError', function () {
+      if (!sessionStorage.getItem('boot-retried')) {
+        sessionStorage.setItem('boot-retried', '1')
+        window.location.reload()
+      } else {
+        sessionStorage.removeItem('boot-retried')
+      }
+    })
+  </script>
+  <script type="module" crossorigin src="/ccx-overseas-credit/assets/index-CftljLah.js"></script>
+  <link rel="modulepreload" crossorigin href="/ccx-overseas-credit/assets/vendor-Czs8FosS.js">
+  <link rel="modulepreload" crossorigin href="/ccx-overseas-credit/assets/element-plus-D9k5hoK4.js">
   <link rel="stylesheet" crossorigin href="/ccx-overseas-credit/assets/index-Ch0q0YE1.css">
 </head>
 <body>
-  <div id="app"></div>
+  <div id="app">
+    <div id="boot-loading">
+      <div class="ring"></div>
+      <div class="tip">正在加载 智象·海外云</div>
+      <div class="sub">首次加载资源较多，请耐心等待</div>
+    </div>
+  </div>
 </body>
 </html>
